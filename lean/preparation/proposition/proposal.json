@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q$ be a positive integer, let $a_1,\\ldots,a_q,b_1,\\ldots,b_q$ be positive real numbers with $\\sum_{i=1}^q(b_i-a_i)>0$, and let $\\sigma>0$.",
+      "id": "positive-parameters-and-sum",
+      "lean_fragment": "  ∀ (q : ℕ) (a b : Fin q → ℝ) (σ x : ℝ),\n    (∀ i, 0 < a i) → (∀ i, 0 < b i) → 0 < ∑ i, (b i - a i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following inequality valid for every real $x$ with $-1<x<1$ and $1+x\\prod_{i=1}^q(a_i/b_i)>0$?",
+      "id": "real-argument-and-base",
+      "lean_fragment": "0 < σ → -1 < x → x < 1 → 0 < 1 + x * ∏ i, a i / b i →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the rising factorial $(u)_n=\\prod_{j=0}^{n-1}(u+j)$, with $(u)_0=1$.",
+      "id": "rising-factorial-ratio",
+      "lean_fragment": "noncomputable def KarpSitnikLukeLowerBound.pochRatio\n    {q : ℕ} (a b : Fin q → ℝ) (n : ℕ) : ℝ :=\n  (∏ i, (ascPochhammer ℝ n).eval (a i)) /\n    ∏ i, (ascPochhammer ℝ n).eval (b i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The hypergeometric value is the sum of the convergent real series\n$$\n{}_{q+1}F_q(\\sigma,a_1,\\ldots,a_q;\\,b_1,\\ldots,b_q;\\,-x)\n=\\sum_{n=0}^{\\infty}\n\\frac{(\\sigma)_n\\prod_{i=1}^q(a_i)_n}{n!\\prod_{i=1}^q(b_i)_n}(-x)^n.\n$$",
+      "id": "hypergeometric-series",
+      "lean_fragment": "noncomputable def KarpSitnikLukeLowerBound.hyperTerm\n    {q : ℕ} (σ : ℝ) (a b : Fin q → ℝ) (z : ℝ) (n : ℕ) : ℝ :=\n  (ascPochhammer ℝ n).eval σ * KarpSitnikLukeLowerBound.pochRatio a b n /\n    (n.factorial : ℝ) * z ^ n\n\nnoncomputable def KarpSitnikLukeLowerBound.hyper\n    {q : ℕ} (σ : ℝ) (a b : Fin q → ℝ) (z : ℝ) : ℝ :=\n  ∑' n, KarpSitnikLukeLowerBound.hyperTerm σ a b z n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target explicitly assumes summability. It quantifies over natural $q$, with $q=0$ excluded by the positive-sum condition.",
+      "id": "explicit-summability",
+      "lean_fragment": "Summable (KarpSitnikLukeLowerBound.hyperTerm σ a b (-x)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{1}{\\left(1+x\\prod_{i=1}^q(a_i/b_i)\\right)^\\sigma}\n<\n{}_{q+1}F_q(\\sigma,a_1,\\ldots,a_q;\\,b_1,\\ldots,b_q;\\,-x).\n$$",
+      "id": "strict-luke-lower-bound",
+      "lean_fragment": "1 / (1 + x * ∏ i, a i / b i) ^ σ < KarpSitnikLukeLowerBound.hyper σ a b (-x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fcff61823d9da52342baa8f028fcea978086160a",
+  "reading": {
+    "en": {
+      "contribution": "The target states the strict lower bound on the real power-series domain with a positive base and explicit summability. A fixed TrureTuring theorem refutes that assertion at a nonzero interior argument.",
+      "credit": "D. Karp and S. M. Sitnik posed Conjecture 1 in §5, p. 14. The paragraph after Theorem 3 credits Y. L. Luke for the earlier positive-argument bound under ordered parameters. TrureTuring supplies the formal counterexample.",
+      "motivation": "The conjecture asks whether the sum of the parameter gaps suffices for the Luke lower bound when some upper parameters exceed their paired lower parameters.",
+      "statement": "Let $q$ be a positive integer, let $a_1,\\ldots,a_q,b_1,\\ldots,b_q$ be positive real numbers with $\\sum_{i=1}^q(b_i-a_i)>0$, and let $\\sigma>0$. Is the following inequality valid for every real $x$ with $-1<x<1$ and $1+x\\prod_{i=1}^q(a_i/b_i)>0$?\n$$\n\\frac{1}{\\left(1+x\\prod_{i=1}^q(a_i/b_i)\\right)^\\sigma}\n<\n{}_{q+1}F_q(\\sigma,a_1,\\ldots,a_q;\\,b_1,\\ldots,b_q;\\,-x).\n$$\n\nTheorem 3 states (23) for $x>-1$. This question takes the restriction of Conjecture 1 to the interval where the defining series converges and to a positive base for the real power.",
+      "title": "Karp–Sitnik Conjecture 1 on the Luke Lower Bound under a Positive Sum of Parameter Gaps"
+    },
+    "zh": {
+      "contribution": "目标在实数级数收敛区间内保留严格下界，显式要求幂底数为正且级数可求和。TrureTuring 的固定声明在区间内以非零自变量否证该命题。",
+      "credit": "D. Karp 与 S. M. Sitnik 在第 5 节第 14 页提出猜想 1。定理 3 证明后的段落把原先参数有序时的正自变量下界归于 Y. L. Luke。形式化反例来自 TrureTuring。",
+      "motivation": "当某些分子参数大于与之配对的分母参数时，本题检验参数差之和为正是否足以保证 Luke 下界。",
+      "statement": "设 $q$ 为正整数，$a_1,\\ldots,a_q,b_1,\\ldots,b_q$ 为正实数，满足 $\\sum_{i=1}^q(b_i-a_i)>0$，且 $\\sigma>0$。对每个满足 $-1<x<1$ 和 $1+x\\prod_{i=1}^q(a_i/b_i)>0$ 的实数 $x$，下列不等式是否成立？\n$$\n\\frac{1}{\\left(1+x\\prod_{i=1}^q(a_i/b_i)\\right)^\\sigma}\n<\n{}_{q+1}F_q(\\sigma,a_1,\\ldots,a_q;\\,b_1,\\ldots,b_q;\\,-x).\n$$\n\n原文定理 3 将公式 (23) 写在 $x>-1$ 的范围内。本题将猜想 1 限制在定义级数收敛的区间，并要求实数幂的底数为正。",
+      "title": "Karp–Sitnik 猜想 1 中参数差之和为正时的 Luke 下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165036-E334-KarpSitnikLukeLowerBound",
+  "review_scope": {
+    "boundary_cases": "The strict comparison as printed includes x = 0, where both sides equal one. The target excludes x = ±1 and nonpositive bases. The recorded counterexample has x = 1/10.",
+    "correspondence": {
+      "conclusion": "The reciprocal of the entire positive base raised to the real exponent σ is strictly less than the value of the series at −x.",
+      "correspondence": "The English frozen mathematical excerpt contains the publication formulas verbatim. The Chinese publication uses the same formulas with the same quantified premises. The Lean substrings cover the binders, hypotheses, definitions and conclusion.",
+      "definitions": "Equation (1) on p. 1 gives the rising factorial coefficients, n! denominator and argument power. Target implements these with ascPochhammer, pochRatio, hyperTerm and hyper.",
+      "hypotheses": "All coordinates of a and b are positive, their b-minus-a sum is positive, σ is positive, −1 < x < 1, the base is positive and the term sequence is summable.",
+      "reviewer": "site-review-L30hIWpkhMqzA66dCJ0MFD-kRa51gP7qqT87uXcpknM",
+      "scope": "The registered target is the archived positive-base restriction of Conjecture 1 to the real series disk. A counterexample within that domain refutes the universal extension stated over the larger x range.",
+      "source_statement": "Conjecture 1 on p. 14 extends the strict lower inequality (23) in Theorem 3 on p. 6 to positive σ and a positive sum of parameter gaps."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the coefficient ratio, summand and series. The proposed solution imports the pinned TrureTuring Result and uses its unconditional negation of claim.",
+    "domains": "Lean uses natural q and n, real parameters and argument, and two Fin q-indexed real tuples. A positive gap sum excludes q = 0.",
+    "nonvacuity": "The fixed witness takes q = 2, a = (1,1), b = (1/10,2), σ = 1 and x = 1/10. The gap sum is 1/10, the base is 3/2, and the fixed Lean source supplies summability.",
+    "preparer": "site-publication-fcff61823d9da52342baa8f028fcea978086160a",
+    "reviewer": "site-review-L30hIWpkhMqzA66dCJ0MFD-kRa51gP7qqT87uXcpknM",
+    "source_sha256": "7209a954694683d84d9d6f28dee2604af0a7dcbfee2e15ecd558297e632a96ea",
+    "target_digest": "28eeab0e430a82a4545278175b8ae9de50483ec490b2e6b50db033373b8dfad4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. Karp",
+      "S. M. Sitnik"
+    ],
+    "locator": "§5, Conjecture 1 (PDF and printed p. 14). It refers to Theorem 3, equation (23), on p. 6. The defining series is equation (1) on p. 1.",
+    "path": "README.md",
+    "prior_credit": "Karp and Sitnik posed the sum-condition extension of Theorem 3 in Conjecture 1. The paragraph following Theorem 3 credits Y. L. Luke for the bound with componentwise parameter ordering and positive x. TrureTuring gives a formal counterexample to the sum-condition claim inside the convergence disk.",
+    "revision": "fcff61823d9da52342baa8f028fcea978086160a",
+    "sha256": "7209a954694683d84d9d6f28dee2604af0a7dcbfee2e15ecd558297e632a96ea"
+  },
+  "source_digest": "7209a954694683d84d9d6f28dee2604af0a7dcbfee2e15ecd558297e632a96ea",
+  "sources": {
+    "README.md": {
+      "sha256": "7209a954694683d84d9d6f28dee2604af0a7dcbfee2e15ecd558297e632a96ea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped BigOperators\n\nnoncomputable def KarpSitnikLukeLowerBound.pochRatio\n    {q : ℕ} (a b : Fin q → ℝ) (n : ℕ) : ℝ :=\n  (∏ i, (ascPochhammer ℝ n).eval (a i)) /\n    ∏ i, (ascPochhammer ℝ n).eval (b i)\n\nnoncomputable def KarpSitnikLukeLowerBound.hyperTerm\n    {q : ℕ} (σ : ℝ) (a b : Fin q → ℝ) (z : ℝ) (n : ℕ) : ℝ :=\n  (ascPochhammer ℝ n).eval σ * KarpSitnikLukeLowerBound.pochRatio a b n /\n    (n.factorial : ℝ) * z ^ n\n\nnoncomputable def KarpSitnikLukeLowerBound.hyper\n    {q : ℕ} (σ : ℝ) (a b : Fin q → ℝ) (z : ℝ) : ℝ :=\n  ∑' n, KarpSitnikLukeLowerBound.hyperTerm σ a b z n\n\ndef wishpool_target_prop : Prop :=\n  ∀ (q : ℕ) (a b : Fin q → ℝ) (σ x : ℝ),\n    (∀ i, 0 < a i) → (∀ i, 0 < b i) → 0 < ∑ i, (b i - a i) →\n    0 < σ → -1 < x → x < 1 → 0 < 1 + x * ∏ i, a i / b i →\n    Summable (KarpSitnikLukeLowerBound.hyperTerm σ a b (-x)) →\n    1 / (1 + x * ∏ i, a i / b i) ^ σ < KarpSitnikLukeLowerBound.hyper σ a b (-x)\n",
+    "state": "preparing",
+    "target_digest": "28eeab0e430a82a4545278175b8ae9de50483ec490b2e6b50db033373b8dfad4"
+  },
+  "target_id": "proposition"
+}
