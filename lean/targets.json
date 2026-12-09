@@ -24,6 +24,30 @@
           "value": "当某些分子参数大于与之配对的分母参数时，本题考察参数差之和能否控制 Luke 下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict comparison as printed includes x = 0, where both sides equal one. The target excludes x = ±1 and nonpositive bases. The recorded counterexample has x = 1/10.",
+        "correspondence": {
+          "conclusion": "The reciprocal of the entire positive base raised to the real exponent σ is strictly less than the value of the series at −x.",
+          "correspondence": "The English frozen mathematical excerpt contains the publication formulas verbatim. The Chinese publication uses the same formulas with the same quantified premises. The Lean substrings cover the binders, hypotheses, definitions and conclusion.",
+          "definitions": "Equation (1) on p. 1 gives the rising factorial coefficients, n! denominator and argument power. Target implements these with ascPochhammer, pochRatio, hyperTerm and hyper.",
+          "hypotheses": "All coordinates of a and b are positive, their b-minus-a sum is positive, σ is positive, −1 < x < 1, the base is positive and the term sequence is summable.",
+          "reviewer": "site-review-L30hIWpkhMqzA66dCJ0MFD-kRa51gP7qqT87uXcpknM",
+          "scope": "The registered target is the archived positive-base restriction of Conjecture 1 to the real series disk. A counterexample within that domain refutes the universal extension stated over the larger x range.",
+          "source_statement": "Conjecture 1 on p. 14 extends the strict lower inequality (23) in Theorem 3 on p. 6 to positive σ and a positive sum of parameter gaps."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the coefficient ratio, summand and series. The proposed solution imports the pinned TrureTuring Result and uses its unconditional negation of claim.",
+        "domains": "Lean uses natural q and n, real parameters and argument, and two Fin q-indexed real tuples. A positive gap sum excludes q = 0.",
+        "evidence": {
+          "audit_sha256": "5688eb09f061ffe9d68c31ba2797414712283f957b4c8563507944fb06963c14",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db596e19b805c06ff5a141b133f10b88b86436d9b2eccf023cf2d54785da88c9"
+        },
+        "nonvacuity": "The fixed witness takes q = 2, a = (1,1), b = (1/10,2), σ = 1 and x = 1/10. The gap sum is 1/10, the base is 3/2, and the fixed Lean source supplies summability.",
+        "preparer": "site-publication-fcff61823d9da52342baa8f028fcea978086160a",
+        "reviewer": "site-review-L30hIWpkhMqzA66dCJ0MFD-kRa51gP7qqT87uXcpknM",
+        "source_sha256": "7209a954694683d84d9d6f28dee2604af0a7dcbfee2e15ecd558297e632a96ea",
+        "target_digest": "28eeab0e430a82a4545278175b8ae9de50483ec490b2e6b50db033373b8dfad4"
+      },
       "source": {
         "authors": [
           "D. Karp",
@@ -35,7 +59,7 @@
         "revision": "fcff61823d9da52342baa8f028fcea978086160a",
         "sha256": "7209a954694683d84d9d6f28dee2604af0a7dcbfee2e15ecd558297e632a96ea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "28eeab0e430a82a4545278175b8ae9de50483ec490b2e6b50db033373b8dfad4"
     }
   }
