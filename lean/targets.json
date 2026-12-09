@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165036-E334-KarpSitnikLukeLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $q$ be a positive integer, let $a_1,\\ldots,a_q,b_1,\\ldots,b_q$ be positive real numbers with $\\sum_{i=1}^q(b_i-a_i)>0$, and let $\\sigma>0$. Is the following inequality valid for every real $x$ with $-1<x<1$ and $1+x\\prod_{i=1}^q(a_i/b_i)>0$?\n$$\n\\frac{1}{\\left(1+x\\prod_{i=1}^q(a_i/b_i)\\right)^\\sigma}\n<\n{}_{q+1}F_q(\\sigma,a_1,\\ldots,a_q;\\,b_1,\\ldots,b_q;\\,-x).\n$$\n\nTheorem 3 states (23) for $x>-1$. This question takes the restriction of Conjecture 1 to the interval where the defining series converges and to a positive base for the real power.",
+          "title": "Karp–Sitnik Conjecture 1 on the Luke Lower Bound under a Positive Sum of Parameter Gaps",
+          "value": "The question tests whether the sum of the parameter gaps controls the Luke lower bound when some upper parameters exceed their paired lower parameters."
+        },
+        "zh": {
+          "statement": "设 $q$ 为正整数，$a_1,\\ldots,a_q,b_1,\\ldots,b_q$ 为正实数，满足 $\\sum_{i=1}^q(b_i-a_i)>0$，且 $\\sigma>0$。对每个满足 $-1<x<1$ 和 $1+x\\prod_{i=1}^q(a_i/b_i)>0$ 的实数 $x$，下列不等式是否成立？\n$$\n\\frac{1}{\\left(1+x\\prod_{i=1}^q(a_i/b_i)\\right)^\\sigma}\n<\n{}_{q+1}F_q(\\sigma,a_1,\\ldots,a_q;\\,b_1,\\ldots,b_q;\\,-x).\n$$\n\n原文定理 3 将公式 (23) 写在 $x>-1$ 的范围内。本题将猜想 1 限制在定义级数收敛的区间，并要求实数幂的底数为正。",
+          "title": "Karp–Sitnik 猜想 1 中参数差之和为正时的 Luke 下界",
+          "value": "当某些分子参数大于与之配对的分母参数时，本题考察参数差之和能否控制 Luke 下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "D. Karp",
+          "S. M. Sitnik"
+        ],
+        "locator": "§5, Conjecture 1 (PDF and printed p. 14). It refers to Theorem 3, equation (23), on p. 6. The defining series is equation (1) on p. 1.",
+        "path": "README.md",
+        "prior_credit": "Karp and Sitnik posed the sum-condition extension of Theorem 3 in Conjecture 1. The paragraph following Theorem 3 credits Y. L. Luke for the bound with componentwise parameter ordering and positive x. TrureTuring gives a formal counterexample to the sum-condition claim inside the convergence disk.",
+        "revision": "fcff61823d9da52342baa8f028fcea978086160a",
+        "sha256": "7209a954694683d84d9d6f28dee2604af0a7dcbfee2e15ecd558297e632a96ea"
+      },
+      "state": "preparing",
+      "target_digest": "28eeab0e430a82a4545278175b8ae9de50483ec490b2e6b50db033373b8dfad4"
+    }
+  }
 }
